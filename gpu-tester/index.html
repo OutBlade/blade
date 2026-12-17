@@ -12,7 +12,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M11 7h17l-4 7H8zM7 17h16l-4 8H3z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="../img/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=6">
+<link rel="stylesheet" href="../style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#join">Skip to the waiting list</a>
@@ -26,20 +26,43 @@
   </div>
   <div class="demo">
     <div class="unit">
-      <img src="../img/gt1_top.webp" width="1792" height="1408" alt="GT-1 from above: power input on the left, four card connectors along the top, a screen in the middle and a red key" fetchpriority="high">
+      <img src="../img/gt1_top.webp" width="1792" height="1408" alt="GT-1 from above: power input on the left, four cables plugged in along the top, a screen in the middle and a red key" fetchpriority="high">
       <button id="lcd" type="button" aria-label="Screen: change the current limit"><span class="row"><b id="mode">OFF</b><span id="lim"></span></span><span id="big"></span><canvas id="graph" width="440" height="90"></canvas><span class="row" id="low"><span id="volt"></span><span id="watt"></span></span></button>
       <button id="key" type="button" aria-label="Red key: switch the output on or off"></button>
     </div>
-    <fieldset class="cards"><legend>Pick a card, then press the red key</legend>
-      <label><input type="radio" name="card" value="ok" checked><span>Healthy card</span></label><label><input type="radio" name="card" value="short"><span>Shorted card</span></label><label><input type="radio" name="card" value="over"><span>Faulty card</span></label><label><input type="radio" name="card" value="dead"><span>Dead card</span></label></fieldset>
+    <fieldset class="cards"><legend>An RTX 5090 is connected. Pick its condition, then press the red key</legend>
+      <label><input type="radio" name="card" value="ok" checked><span>Healthy</span></label><label><input type="radio" name="card" value="short"><span>Shorted</span></label><label><input type="radio" name="card" value="over"><span>Faulty</span></label><label><input type="radio" name="card" value="dead"><span>Dead</span></label></fieldset>
     <p id="say" role="status"></p>
     <p class="fine">Tap the screen to change the limit. Simulation with example values.</p>
   </div>
 </section>
 
 <section class="made">
-  <p>Designed for graphics cards with 6-pin or 8-pin power and a chip from</p>
+  <p>Designed for graphics cards with 6-pin, 8-pin or 12V-2x6 power and a chip from</p>
   <ul class="chips"><li><img src="../img/nvidia.svg" width="164" height="30" alt="NVIDIA"></li><li><img src="../img/amd.svg" width="800" height="191" alt="AMD"></li><li><img src="../img/intel.svg" width="395" height="156" alt="Intel"></li></ul>
+</section>
+
+<section class="setup">
+  <div class="intro">
+    <h2>Plugged into an RTX&nbsp;5090.</h2>
+    <p>Four cables from the box. Three go into the card’s own power adapter, one into the riser that powers the slot. No PC, no motherboard.</p>
+  </div>
+  <figure>
+    <div class="scene">
+      <img src="../img/gt1_desk.webp" width="2000" height="1250" loading="lazy" alt="Render: GT-1 on the desk, three cables to the adapter of an RTX 5090 and one cable to the PCIe riser the card stands in">
+      <i style="left:16.8%;top:73.6%" aria-hidden="true">1</i><i style="left:34.5%;top:70.6%" aria-hidden="true">2</i><i style="left:42.2%;top:61.6%" aria-hidden="true">3</i><i style="left:60.5%;top:55.4%" aria-hidden="true">4</i><i style="left:51.9%;top:25.2%" aria-hidden="true">5</i>
+    </div>
+    <figcaption>
+      <ol>
+        <li><b>GT-1</b><span>Set the limit, press the key.</span></li>
+        <li><b>Three 6+2-pin cables</b><span>In the box, 30 cm each.</span></li>
+        <li><b>The card’s 12V-2x6 adapter</b><span>Comes with the card, not with GT-1.</span></li>
+        <li><b>PCIe x16 riser and its cable</b><span>In the box. Powers the slot.</span></li>
+        <li><b>The card under test</b><span>Any card with 6-pin, 8-pin or 12V-2x6 power.</span></li>
+      </ol>
+      <p class="fine">Render, the card is a simplified stand-in. 120 W is enough to switch an RTX 5090 on and see it start, not to run it under load.</p>
+    </figcaption>
+  </figure>
 </section>
 
 <section class="photo">
@@ -111,6 +134,6 @@
   <nav><span>Karlsruhe, Germany</span><a href="../imprint.html">Imprint</a><a href="../privacy.html">Privacy policy</a></nav>
 </footer>
 <script src="../site.js"></script>
-<script src="tester.js"></script>
+<script src="tester.js?v=2"></script>
 </body>
 </html>

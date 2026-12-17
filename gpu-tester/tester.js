@@ -42,5 +42,5 @@ function press() {
 }
 $("#key").addEventListener("click", press);
 lcd.addEventListener("click", () => { lim = (lim + 1) % LIMITS.length; off(`Limit set to ${LIMITS[lim]} A. Press the red key to test.`); });
-document.querySelectorAll("[name=card]").forEach(r => r.addEventListener("change", () => off("New card connected. Press the red key to test.")));
+document.querySelectorAll("[name=card]").forEach(r => r.addEventListener("change", () => off("Card changed. Press the red key to test.")));
 off("Start with 2 A. Most cards need less than that to wake up.");
