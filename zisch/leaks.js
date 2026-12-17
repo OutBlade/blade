@@ -12,10 +12,10 @@ for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) {
 }
 const psf = (u, v) => { const i = Math.round(u * R), j = Math.round(v * R); return Math.abs(i) > R || Math.abs(j) > R ? 0 : PSF[(j + R) * W + i + R]; };
 
-// Leak positions inside each picture (0 to 1) and loudness, from render/leaks_*.json
+// Leak positions inside each photo (0 to 1) and loudness, placed on real flanges
 const SCENES = {
-  wide: { ratio: 2000 / 1125, leaks: [[.819, .509, 1], [.6059, .4674, .5], [.2303, .3047, .5], [.7353, .1033, .17]] },
-  tall: { ratio: 900 / 1600, leaks: [[.8187, .5008, 1], [.1429, .4591, .5], [.5521, .0949, .17]] }
+  wide: { ratio: 2000 / 1248, leaks: [[.685, .52, 1], [.58, .34, .5], [.375, .34, .5], [.805, .36, .17]] },
+  tall: { ratio: 843 / 1498, leaks: [[.516, .46, 1], [.16, .34, .5], [.8, .36, .17]] }
 };
 const stage = $("#stage"), view = $("#view"), cv = $("#screen"), ctx = cv.getContext("2d"), hud = $("#hud"), marks = $("#marks");
 const GW = 78, GH = 46, NW = 10, NH = 7, NOISE = .2, MAXN = 20, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;

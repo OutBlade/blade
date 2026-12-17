@@ -12,7 +12,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M11 7h17l-4 7H8zM7 17h16l-4 8H3z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="../img/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#join">Skip to the waiting list</a>
@@ -34,6 +34,19 @@
       <label><input type="radio" name="card" value="ok" checked><span>Healthy card</span></label><label><input type="radio" name="card" value="short"><span>Shorted card</span></label><label><input type="radio" name="card" value="over"><span>Faulty card</span></label><label><input type="radio" name="card" value="dead"><span>Dead card</span></label></fieldset>
     <p id="say" role="status"></p>
     <p class="fine">Tap the screen to change the limit. Simulation with example values.</p>
+  </div>
+</section>
+
+<section class="made">
+  <p>Designed for graphics cards with 6-pin or 8-pin power and a chip from</p>
+  <ul class="chips"><li><img src="../img/nvidia.svg" width="164" height="30" alt="NVIDIA"></li><li><img src="../img/amd.svg" width="800" height="191" alt="AMD"></li><li><img src="../img/intel.svg" width="395" height="156" alt="Intel"></li></ul>
+</section>
+
+<section class="photo">
+  <img src="../img/board.webp" width="2000" height="1250" loading="lazy" alt="Back of a real PNY graphics card with hundreds of small black parts">
+  <div>
+    <h2>A short can hide anywhere on here.</h2>
+    <p>You usually can’t see it. Switch the card on anyway and the fault can burn the board. GT-1 measures first.</p>
   </div>
 </section>
 
@@ -94,7 +107,7 @@
 </section>
 </main>
 <footer>
-  <p><b>For people who repair electronics.</b> A shorted part can get very hot within seconds. Don’t leave a card unattended while the output is on.</p>
+  <p><b>For people who repair electronics.</b> A shorted part can get very hot within seconds. Don’t leave a card unattended while the output is on. <a href="../imprint.html#photos">Photo credits and trademarks</a></p>
   <nav><span>Karlsruhe, Germany</span><a href="../imprint.html">Imprint</a><a href="../privacy.html">Privacy policy</a></nav>
 </footer>
 <script src="../site.js"></script>

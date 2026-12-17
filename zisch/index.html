@@ -12,13 +12,13 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M11 7h17l-4 7H8zM7 17h16l-4 8H3z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="../img/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#join">Skip to the waiting list</a>
 <main>
 <section id="stage">
-  <picture><source media="(max-aspect-ratio:4/5)" srcset="../img/tall.webp" width="900" height="1600"><img class="scene" src="../img/wide.webp" width="2000" height="1125" alt="Black industrial pipes in a dark room" fetchpriority="high"></picture>
+  <picture><source media="(max-aspect-ratio:4/5)" srcset="../img/pipes_tall.webp" width="843" height="1498"><img class="scene" src="../img/pipes.webp" width="2000" height="1248" alt="Machine room with large bolted pipes" fetchpriority="high"></picture>
   <div id="marks" aria-hidden="true"></div>
   <div id="view" tabindex="0" role="application" aria-label="Leak finder demo. Move with the arrow keys." aria-describedby="score"><canvas id="screen"></canvas><span id="hud"></span></div>
   <header><a href="../"><img src="../img/blade.svg" width="936" height="160" alt="BLADE"></a><nav><a href="../zisch/" aria-current="page">Leak camera</a><a href="../gpu-tester/">GPU tester</a></nav></header>
@@ -37,6 +37,14 @@
     <p>Escaping air hisses far above human hearing. The sound reaches each microphone at a slightly different moment. Your phone turns those differences into a picture.</p>
   </div>
   <small>Concept render. Openings are not in their final positions.</small>
+</section>
+
+<section class="photo light">
+  <img src="../img/coupling.webp" width="1600" height="1200" loading="lazy" alt="Two brass compressed air couplings on a workbench, labelled Druckluft, 10 bar">
+  <div>
+    <h2>Start with the couplings.</h2>
+    <p>Workshop air often escapes where hoses plug in. The leak is too quiet to hear next to running machines, and the compressor keeps paying for it.</p>
+  </div>
 </section>
 
 <section class="facts">
@@ -74,10 +82,10 @@
 </section>
 </main>
 <footer>
-  <p><b>Not a safety device.</b> Zisch helps you locate leaks. It won’t replace a certified gas detector. If you smell gas, leave and call your gas supplier’s emergency number.</p>
+  <p><b>Not a safety device.</b> Zisch helps you locate leaks. It won’t replace a certified gas detector. If you smell gas, leave and call your gas supplier’s emergency number. <a href="../imprint.html#photos">Photo credits</a></p>
   <nav><span>Karlsruhe, Germany</span><a href="../imprint.html">Imprint</a><a href="../privacy.html">Privacy policy</a></nav>
 </footer>
 <script src="../site.js"></script>
-<script src="leaks.js"></script>
+<script src="leaks.js?v=2"></script>
 </body>
 </html>
