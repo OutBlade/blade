@@ -36,7 +36,7 @@ function layout() {
 }
 const place = l => l.dot.style.transform = `translate(${l.x}px,${l.y}px)`;
 const keep = (p, size, room) => Math.max(size / 2 + 10, Math.min(room - size / 2 - 10, p));   // the view never leaves the picture
-const aim = (x, y) => { tx = keep(x, fw, box.width); ty = keep(y, fh, box.height); };
+const aim = (x, y) => { tx = keep(x, fw, box.width); ty = Math.max(fh / 2 + 84, keep(y, fh, box.height)); };
 const score = () => $("#score").textContent = !found ? `${leaks.length} leaks are hidden in this picture.` : found < leaks.length ? `${found} of ${leaks.length} found. Hold still for the quiet ones.` : `All ${found} found. The loudest is ${LOUD} dB.`;
 const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
 const RAMP = [[10, 2, 30], [96, 16, 110], [212, 44, 66], [255, 146, 14], [255, 248, 190]];
