@@ -12,7 +12,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M11 7h17l-4 7H8zM7 17h16l-4 8H3z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="../img/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#join">Skip to the waiting list</a>
@@ -20,14 +20,14 @@
 <section id="stage">
   <picture><source media="(max-aspect-ratio:4/5)" srcset="../img/pipes_tall.webp" width="843" height="1498"><img class="scene" src="../img/pipes.webp" width="2000" height="1248" alt="Machine room with large bolted pipes" fetchpriority="high"></picture>
   <div id="marks" aria-hidden="true"></div>
-  <div id="view" tabindex="0" role="application" aria-label="Leak finder demo. Move with the arrow keys." aria-describedby="score"><canvas id="screen"></canvas><span id="hud"></span></div>
+  <div id="view" tabindex="0" role="application" aria-label="Leak finder demo. Move with the arrow keys." aria-describedby="score"><canvas id="screen"></canvas><div id="tags"></div><div id="scale"><span id="hi"></span><i></i><span id="lo"></span></div><div id="hud"><b id="peak"></b><span id="floor"></span><span id="time"></span></div></div>
   <header><a href="../"><img src="../img/blade.svg" width="936" height="160" alt="BLADE"></a><nav><a href="../zisch/" aria-current="page">Leak camera</a><a href="../gpu-tester/">GPU tester</a></nav></header>
   <div class="lead">
     <h1>See the leaks you can’t hear.</h1>
     <p>Zisch plugs into your phone and shows where compressed air or gas escapes.</p>
     <a class="cta" href="#join">Join the waiting list</a>
   </div>
-  <div class="hint"><p id="score" role="status"></p><p>Move across the pipes to find them. Simplified simulation.</p></div>
+  <div class="hint"><p id="score" role="status"></p><p>Move across the pipes to find them. Simulation with example values.</p></div>
 </section>
 
 <section class="device">
@@ -45,6 +45,19 @@
     <h2>Start with the couplings.</h2>
     <p>Workshop air often escapes where hoses plug in. The leak is too quiet to hear next to running machines, and the compressor keeps paying for it.</p>
   </div>
+</section>
+
+<section class="uses">
+  <h2>Useful at home, too.</h2>
+  <p>If something holds pressure and slowly loses it, Zisch should show you where. We want to test these uses first.</p>
+  <ul>
+    <li><img src="../img/use_bike.webp" width="1300" height="975" loading="lazy" alt="Mountain bike wheel on a rock in the forest"><i style="left:53%;top:48%" aria-hidden="true"><span>47 dB</span></i><div><h3>Bike tyres</h3><p>Find the puncture without a bucket of water.</p></div></li>
+    <li><img src="../img/use_car.webp" width="900" height="675" loading="lazy" alt="Valve on a car wheel, seen up close"><i style="left:43.3%;top:51%" aria-hidden="true"><span>44 dB</span></i><div><h3>Car tyres</h3><p>Is it the valve, the rim or a nail?</p></div></li>
+    <li><img src="../img/use_beer.webp" width="900" height="675" loading="lazy" alt="Beer being poured from a tap"><i style="left:35%;top:13%" aria-hidden="true"><span>51 dB</span></i><div><h3>Home beer taps</h3><p>One leaking fitting can empty the CO₂ bottle.</p></div></li>
+    <li><img src="../img/use_sup.webp" width="900" height="675" loading="lazy" alt="Person on a paddle board on a lake, seen from behind"><i style="left:50%;top:50%;width:22%" aria-hidden="true"><span>39 dB</span></i><div><h3>Paddle boards</h3><p>Check valve and seams before the next trip.</p></div></li>
+    <li><img src="../img/use_aqua.webp" width="900" height="675" loading="lazy" alt="Planted aquarium with glass pipes"><i style="left:80.7%;top:28%" aria-hidden="true"><span>42 dB</span></i><div><h3>Planted aquariums</h3><p>Check the CO₂ line from bottle to tank.</p></div></li>
+  </ul>
+  <p class="fine">Heat spots and dB values are simulated. Zisch needs air or gas under pressure. It won’t find draughts or dripping water.</p>
 </section>
 
 <section class="facts">
@@ -86,6 +99,6 @@
   <nav><span>Karlsruhe, Germany</span><a href="../imprint.html">Imprint</a><a href="../privacy.html">Privacy policy</a></nav>
 </footer>
 <script src="../site.js"></script>
-<script src="leaks.js?v=2"></script>
+<script src="leaks.js?v=6"></script>
 </body>
 </html>
