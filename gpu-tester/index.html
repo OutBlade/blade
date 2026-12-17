@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GT-1 by BLADE: GPU power tester for the repair bench</title>
+<meta name="description" content="Checks a graphics card for short circuits, then powers it with a current limit you choose. In development. Join the waiting list.">
+<meta property="og:title" content="GT-1 by BLADE: GPU power tester for the repair bench">
+<meta property="og:description" content="Checks a graphics card for short circuits, then powers it with a current limit you choose. In development. Join the waiting list.">
+<meta property="og:image" content="https://bladelabs.de/img/gt1.webp">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M11 7h17l-4 7H8zM7 17h16l-4 8H3z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="../img/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#join">Skip to the waiting list</a>
+<main>
+<section class="bench">
+  <header><a href="../"><img src="../img/blade.svg" width="936" height="160" alt="BLADE"></a><nav><a href="../zisch/">Leak camera</a><a href="../gpu-tester/" aria-current="page">GPU tester</a></nav></header>
+  <div class="say">
+    <h1>Find the short before you switch it on.</h1>
+    <p>GT-1 checks a graphics card for short circuits, then powers it with a current limit you choose. No PC needed.</p>
+    <a class="cta" href="#join">Join the waiting list</a>
+  </div>
+  <div class="demo">
+    <div class="unit">
+      <img src="../img/gt1_top.webp" width="1792" height="1408" alt="GT-1 from above: power input on the left, four card connectors along the top, a screen in the middle and a red key" fetchpriority="high">
+      <button id="lcd" type="button" aria-label="Screen: change the current limit"><span class="row"><b id="mode">OFF</b><span id="lim"></span></span><span id="big"></span><canvas id="graph" width="440" height="90"></canvas><span class="row" id="low"><span id="volt"></span><span id="watt"></span></span></button>
+      <button id="key" type="button" aria-label="Red key: switch the output on or off"></button>
+    </div>
+    <fieldset class="cards"><legend>Pick a card, then press the red key</legend>
+      <label><input type="radio" name="card" value="ok" checked><span>Healthy card</span></label><label><input type="radio" name="card" value="short"><span>Shorted card</span></label><label><input type="radio" name="card" value="over"><span>Faulty card</span></label><label><input type="radio" name="card" value="dead"><span>Dead card</span></label></fieldset>
+    <p id="say" role="status"></p>
+    <p class="fine">Tap the screen to change the limit. Simulation with example values.</p>
+  </div>
+</section>
+
+<section class="device gt">
+  <img src="../img/gt1.webp" width="2000" height="1250" loading="lazy" alt="Render of GT-1 in its black housing, screen showing 0.84 amps">
+  <div>
+    <h2>One box between supply and card.</h2>
+    <p>Today you measure the rail by hand, set a limit on the bench supply and watch the meter. GT-1 does all three when you press one key.</p>
+  </div>
+  <small>Render of the finished design. Not built yet.</small>
+</section>
+
+<section class="facts">
+  <div><h3>It measures first</h3><p>Under 10 ohms between 12 V and ground, GT-1 refuses to switch on.</p></div>
+  <div><h3>It switches off in hardware</h3><p>Too much current, too much voltage or power flowing back from the card cuts the output. No software is involved.</p></div>
+  <div><h3>It keeps a record</h3><p>Connect USB-C and it sends volts, amps and watts to your PC five times a second.</p></div>
+</section>
+
+<section class="spec">
+  <h2>Specifications</h2>
+  <table>
+    <tr><th scope="row">Input</th><td>16 to 32 V DC from a bench supply or a 24 V power brick</td></tr>
+    <tr><th scope="row">Output</th><td>12 V, up to 10 A (120 W). Enough to switch a card on, not to load-test it</td></tr>
+    <tr><th scope="row">Card connections</th><td>Three 6+2-pin cables and a PCIe riser</td></tr>
+    <tr><th scope="row">Current limit</th><td>0.5, 1, 2, 5 or 10 A</td></tr>
+    <tr><th scope="row">Switch-off time</th><td>About 20 ms (calculated, not measured yet)</td></tr>
+    <tr><th scope="row">Screen</th><td>2.4 inch touchscreen</td></tr>
+    <tr><th scope="row">Size</th><td>102 × 80 × 16 mm without cables</td></tr>
+  </table>
+</section>
+
+<section class="status">
+  <h2>You can’t buy it yet.</h2>
+  <ol>
+    <li class="done"><b>Circuit board and housing</b><span>Designed</span></li>
+    <li><b>First boards</b><span>Next</span></li>
+    <li><b>Tests on real cards</b><span>After that</span></li>
+    <li><b>Sale</b><span>Only once the tests pass</span></li>
+  </ol>
+</section>
+
+<section class="join" id="join">
+  <div>
+    <h2>Be first to know when it works.</h2>
+    <p>We’ll email you when GT-1 has tested real cards and when you can order. Nothing else.</p>
+    <p>Target price: <b>€149</b>. Your power supply isn’t included.</p>
+  </div>
+  <form id="form">
+    <input type="hidden" name="product" value="GT-1">
+    <label for="use">What would you use it for?</label>
+    <select id="use" name="use"><option value="">Choose one (optional)</option><option>Repairing cards for customers</option><option>Buying and selling used cards</option><option>My own cards and projects</option><option>Something else</option></select>
+    <fieldset><legend>Would you buy it at €149?</legend>
+      <label><input type="radio" name="price" value="yes"> Yes</label><label><input type="radio" name="price" value="maybe"> Maybe</label><label><input type="radio" name="price" value="no"> No</label></fieldset>
+    <button class="cta" type="submit">Join by email</button>
+    <p>This opens an email to us, already written. By sending it, you agree that we email you about GT-1. Reply “stop” at any time. <a href="../privacy.html">Privacy policy</a></p>
+    <p id="result" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>
+  <p><b>For people who repair electronics.</b> A shorted part can get very hot within seconds. Don’t leave a card unattended while the output is on.</p>
+  <nav><span>Karlsruhe, Germany</span><a href="../imprint.html">Imprint</a><a href="../privacy.html">Privacy policy</a></nav>
+</footer>
+<script src="../site.js"></script>
+<script src="tester.js"></script>
+</body>
+</html>
